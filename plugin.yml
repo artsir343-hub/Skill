@@ -1,0 +1,91 @@
+name: SkillSMP
+version: '${version}'
+main: com.skillsmp.plugin.SkillSMP
+api-version: '1.21'
+author: SKILL SMP
+website: https://papermc.io/
+description: Cross-play friendly SMP menus, economy, homes, teleportation, kits, crates and auctions.
+softdepend: [Geyser-Spigot, floodgate]
+commands:
+  skill:
+    description: Open the SKILL SMP server menu.
+    aliases: [menu, smp]
+  tpa:
+    description: Request to teleport to a player.
+    usage: /tpa <player>
+  tpaccept:
+    description: Accept a teleport request.
+    aliases: [tpyes]
+  tpdeny:
+    description: Deny a teleport request.
+    aliases: [tpno]
+  sethome:
+    description: Set a home at your location.
+    usage: /sethome [name]
+  home:
+    description: Teleport to one of your homes.
+    usage: /home [name]
+  homes:
+    description: View your saved homes.
+  delhome:
+    description: Delete one of your homes.
+    usage: /delhome <name>
+  kits:
+    description: Open the kits menu.
+  kit:
+    description: Claim a kit.
+    usage: /kit <name>
+  crates:
+    description: Open the crate menu or manage crate keys.
+    usage: /crates [give <player> <crate> [amount]]
+  rtp:
+    description: Teleport to a random safe location.
+  pay:
+    description: Send money to another player.
+    usage: /pay <player> <amount>
+  bal:
+    description: Check your balance or another player's balance.
+    usage: /bal [player]
+  money:
+    description: Check your balance or another player's balance.
+    usage: /money [player]
+  shop:
+    description: Open the server shop.
+  sell:
+    description: Sell the item in your hand or sell supported items in your inventory.
+    usage: /sell [all]
+  ah:
+    description: Open the auction house or list an item.
+    usage: /ah [sell <price>|buy <id>|cancel <id>]
+  tag:
+    description: Owner-only admin role management.
+    usage: /tag <player> <add|remove> admin
+  skadmin:
+    description: SKILL SMP administration commands.
+    usage: /skadmin <reload|balance|shop|sell|kit|crate|setting|broadcast>
+  leaderboard:
+    description: View server leaderboards.
+    usage: /leaderboard <money|kills>
+  jobs:
+    description: Choose your active job.
+    usage: /jobs [miner|farmer|hunter|builder]
+  shards:
+    description: Check your shard balance.
+  shardshop:
+    description: Open the shard exchange shop.
+  team:
+    description: Create and manage a player team.
+    usage: /team <create|invite|accept|leave|info>
+  enderchest:
+    description: Open your personal ender chest.
+    aliases: [ec]
+permissions:
+  skillsmp.admin:
+    description: Access the SKILL SMP admin panel and admin tools.
+    default: op
+  skillsmp.owner:
+    description: Owner-only SKILL SMP controls.
+    default: op
+  skillsmp.bypass.rtp:
+    description: Bypass the random teleport cooldown.
+    default: op
