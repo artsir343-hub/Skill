@@ -1,0 +1,140 @@
+# SKILL SMP kits. Edit here OR use Admin Panel -> Kits editor (creates a kit from your whole inventory:
+# hotbar + inventory + ARMOR + offhand = up to 41 items; armor is auto-equipped when claimed).
+# cooldown = seconds, price = money, permission optional ("" = everyone), once: true = one time only.
+# items: list of  MATERIAL:amount
+kits:
+  starter:
+    name: "&aStarter Kit"
+    icon: WOODEN_SWORD
+    cooldown: 86400
+    price: 0
+    once: false
+    permission: ""
+    lore:
+      - "&7A basic kit for new players"
+    items:
+      - "STONE_SWORD:1"
+      - "STONE_PICKAXE:1"
+      - "COOKED_BEEF:16"
+      - "OAK_LOG:16"
+  warrior:
+    name: "&cWarrior Kit"
+    icon: IRON_SWORD
+    cooldown: 172800
+    price: 1000
+    once: false
+    permission: ""
+    lore:
+      - "&7Iron gear for battles"
+    items:
+      - "IRON_SWORD:1"
+      - "IRON_HELMET:1"
+      - "IRON_CHESTPLATE:1"
+      - "IRON_LEGGINGS:1"
+      - "IRON_BOOTS:1"
+      - "GOLDEN_APPLE:3"
+
+  # ---------------- OP kits (fully enchanted netherite gear) ----------------
+  op-armor:
+    name: "&c&lOP Armor"
+    icon: NETHERITE_CHESTPLATE
+    cooldown: 604800
+    price: 500000
+    once: false
+    permission: ""
+    lore:
+      - "&7Full netherite armor,"
+      - "&7every protection enchant at max"
+    items:
+      - "NETHERITE_HELMET:1:protection=4,unbreaking=3,mending=1,respiration=3,aqua_affinity=1"
+      - "NETHERITE_CHESTPLATE:1:protection=4,unbreaking=3,mending=1"
+      - "NETHERITE_LEGGINGS:1:protection=4,unbreaking=3,mending=1,swift_sneak=3"
+      - "NETHERITE_BOOTS:1:protection=4,unbreaking=3,mending=1,feather_falling=4,depth_strider=3,soul_speed=3"
+  op-sword:
+    name: "&c&lOP Sword"
+    icon: NETHERITE_SWORD
+    cooldown: 604800
+    price: 300000
+    once: false
+    permission: ""
+    lore:
+      - "&7Netherite sword, all combat enchants"
+    items:
+      - "NETHERITE_SWORD:1:sharpness=5,looting=3,fire_aspect=2,sweeping_edge=3,knockback=2,unbreaking=3,mending=1"
+      - "SHIELD:1:unbreaking=3,mending=1"
+      - "ENCHANTED_GOLDEN_APPLE:8"
+      - "TOTEM_OF_UNDYING:2"
+  op-tools:
+    name: "&c&lOP Tools"
+    icon: NETHERITE_PICKAXE
+    cooldown: 604800
+    price: 400000
+    once: false
+    permission: ""
+    lore:
+      - "&7Pickaxe, axe, shovel, hoe"
+      - "&7Efficiency + Fortune + Unbreaking"
+    items:
+      - "NETHERITE_PICKAXE:1:efficiency=5,fortune=3,unbreaking=3,mending=1"
+      - "NETHERITE_AXE:1:efficiency=5,sharpness=5,unbreaking=3,mending=1"
+      - "NETHERITE_SHOVEL:1:efficiency=5,fortune=3,unbreaking=3,mending=1"
+      - "NETHERITE_HOE:1:efficiency=5,fortune=3,unbreaking=3,mending=1"
+  op-bow:
+    name: "&c&lOP Archer"
+    icon: BOW
+    cooldown: 604800
+    price: 250000
+    once: false
+    permission: ""
+    lore:
+      - "&7Bow, crossbow and arrows"
+    items:
+      - "BOW:1:power=5,punch=2,flame=1,infinity=1,unbreaking=3"
+      - "CROSSBOW:1:quick_charge=3,piercing=4,unbreaking=3,mending=1"
+      - "ARROW:64"
+      - "FIREWORK_ROCKET:64"
+  op-mace:
+    name: "&c&lOP Mace"
+    icon: MACE
+    cooldown: 604800
+    price: 600000
+    once: false
+    permission: ""
+    lore:
+      - "&7Mace with Density, Breach and"
+      - "&7Wind Burst together, plus elytra"
+    items:
+      - "MACE:1:density=5,breach=4,wind_burst=3,fire_aspect=2,unbreaking=3,mending=1"
+      - "ELYTRA:1:unbreaking=3,mending=1"
+      - "FIREWORK_ROCKET:64"
+      - "WIND_CHARGE:64"
+  op-god:
+    name: "&6&lGOD Kit"
+    icon: NETHERITE_INGOT
+    cooldown: 0
+    price: 2500000
+    once: true
+    permission: ""
+    lore:
+      - "&7Everything: armor, sword, tools,"
+      - "&7mace, bow, trident, elytra..."
+      - "&8One time only"
+    items:
+      - "NETHERITE_HELMET:1:protection=4,unbreaking=3,mending=1,respiration=3,aqua_affinity=1"
+      - "NETHERITE_CHESTPLATE:1:protection=4,unbreaking=3,mending=1"
+      - "NETHERITE_LEGGINGS:1:protection=4,unbreaking=3,mending=1,swift_sneak=3"
+      - "NETHERITE_BOOTS:1:protection=4,unbreaking=3,mending=1,feather_falling=4,depth_strider=3,soul_speed=3"
+      - "NETHERITE_SWORD:1:sharpness=5,looting=3,fire_aspect=2,sweeping_edge=3,knockback=2,unbreaking=3,mending=1"
+      - "NETHERITE_PICKAXE:1:efficiency=5,fortune=3,unbreaking=3,mending=1"
+      - "NETHERITE_AXE:1:efficiency=5,sharpness=5,unbreaking=3,mending=1"
+      - "NETHERITE_SHOVEL:1:efficiency=5,fortune=3,unbreaking=3,mending=1"
+      - "BOW:1:power=5,punch=2,flame=1,infinity=1,unbreaking=3"
+      - "MACE:1:density=5,breach=4,wind_burst=3,fire_aspect=2,unbreaking=3,mending=1"
+      - "TRIDENT:1:impaling=5,loyalty=3,channeling=1,unbreaking=3,mending=1"
+      - "ELYTRA:1:unbreaking=3,mending=1"
+      - "SHIELD:1:unbreaking=3,mending=1"
+      - "ENCHANTED_GOLDEN_APPLE:16"
+      - "TOTEM_OF_UNDYING:2"
+      - "FIREWORK_ROCKET:64"
+      - "ENDER_PEARL:16"
+      - "WATER_BUCKET:1"

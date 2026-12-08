@@ -1,0 +1,15 @@
+# SKILL SMP daily missions. Every player has his own progress.
+# When a player claims a mission it comes back after missions.cooldown-hours (24) in config.yml.
+# type: BREAK (target: a block name, "@ORE", "@LOG", "@CROP" or ANY) | KILL (entity name, "@HOSTILE" or ANY)
+#       PLAYER_KILL | FISH | PLAYTIME (minutes) | EARN (money from jobs) | CRATE (crates opened)
+# rewards: money, shards, keys {crate: amount}, items ["MATERIAL:amount:enchants"]
+missions:
+  ore_miner:  {name: "&bOre Miner", icon: DIAMOND_PICKAXE, type: BREAK, target: "@ORE", amount: 150, rewards: {money: 1500, shards: 3}}
+  lumberjack: {name: "&6Lumberjack", icon: IRON_AXE, type: BREAK, target: "@LOG", amount: 100, rewards: {money: 800, shards: 2}}
+  harvester:  {name: "&aHarvester", icon: IRON_HOE, type: BREAK, target: "@CROP", amount: 150, rewards: {money: 800, items: ["BREAD:16"]}}
+  hunter:     {name: "&cMonster Hunter", icon: DIAMOND_SWORD, type: KILL, target: "@HOSTILE", amount: 40, rewards: {money: 2000, shards: 4}}
+  duelist:    {name: "&6Duelist", icon: NETHERITE_SWORD, type: PLAYER_KILL, target: ANY, amount: 3, rewards: {money: 5000, shards: 8, keys: {rare: 1}}}
+  angler:     {name: "&9Angler", icon: FISHING_ROD, type: FISH, target: ANY, amount: 15, rewards: {money: 1000, shards: 2}}
+  dedicated:  {name: "&dDedicated", icon: CLOCK, type: PLAYTIME, target: ANY, amount: 60, rewards: {money: 3000, shards: 5}}
+  job_worker: {name: "&eJob Worker", icon: GOLD_INGOT, type: EARN, target: ANY, amount: 5000, rewards: {money: 2500, shards: 3}}
+  crate_fan:  {name: "&5Crate Fan", icon: ENDER_CHEST, type: CRATE, target: ANY, amount: 3, rewards: {shards: 6, keys: {epic: 1}}}

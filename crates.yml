@@ -1,0 +1,104 @@
+# SKILL SMP crates. Edit here OR use Admin Panel -> Crates editor.
+# chance = PERCENT (0-100). In the editor everything is auto-balanced so the total is 100%.
+# cost: money per open (0 = free). key-required: true = needs a key instead of money.
+# key-price: players can BUY a key for this price in the crate menu (0 = not sold).
+# Rarity (Common / Rare / Epic / Legendary) is chosen automatically from the chance, see config.yml -> crates.
+# Give keys:  /crates givekey <player> <crate> <amount>   (or Admin Panel -> Crates -> Give keys to a player)
+# reward types: money (amount) | item (material, amount) | command (command, icon) | keys (crate, amount)
+# display = custom name shown in the animation. A crate preview shows 27 rewards per page.
+crates:
+  common:
+    name: "&7Common Crate"
+    icon: CHEST
+    cost: 500
+    key-required: false
+    key-price: 0
+    rewards:
+      r1: {chance: 30, type: money, amount: 250, display: "&6$250"}
+      r2: {chance: 20, type: item, material: IRON_INGOT, amount: 16, display: "&f16x Iron Ingot"}
+      r3: {chance: 15, type: item, material: COOKED_BEEF, amount: 32, display: "&f32x Steak"}
+      r4: {chance: 12, type: item, material: GOLDEN_APPLE, amount: 2, display: "&e2x Golden Apple"}
+      r5: {chance: 10, type: item, material: EXPERIENCE_BOTTLE, amount: 16, display: "&a16x XP Bottle"}
+      r6: {chance: 8, type: item, material: DIAMOND, amount: 3, display: "&b3x Diamond"}
+      r7: {chance: 4, type: money, amount: 1500, display: "&6$1,500"}
+      r8: {chance: 1, type: money, amount: 10000, display: "&6$10,000 JACKPOT"}
+  rare:
+    name: "&9Rare Crate"
+    icon: ENDER_CHEST
+    cost: 0
+    key-required: true
+    key-price: 2500
+    rewards:
+      r1: {chance: 30, type: money, amount: 1500, display: "&6$1,500"}
+      r2: {chance: 22, type: item, material: DIAMOND, amount: 8, display: "&b8x Diamond"}
+      r3: {chance: 18, type: item, material: GOLDEN_APPLE, amount: 8, display: "&e8x Golden Apple"}
+      r4: {chance: 12, type: item, material: EMERALD, amount: 16, display: "&a16x Emerald"}
+      r5: {chance: 10, type: item, material: ENDER_PEARL, amount: 8, display: "&58x Ender Pearl"}
+      r6: {chance: 6, type: item, material: NETHERITE_SCRAP, amount: 2, display: "&82x Netherite Scrap"}
+      r7: {chance: 2, type: money, amount: 25000, display: "&6$25,000 JACKPOT"}
+  epic:
+    name: "&5Epic Crate"
+    icon: SHULKER_BOX
+    cost: 0
+    key-required: true
+    key-price: 7500
+    rewards:
+      r1: {chance: 30, type: money, amount: 6000, display: "&6$6,000"}
+      r2: {chance: 25, type: item, material: DIAMOND_BLOCK, amount: 3, display: "&b3x Diamond Block"}
+      r3: {chance: 18, type: item, material: NETHERITE_INGOT, amount: 1, display: "&5Netherite Ingot"}
+      r4: {chance: 12, type: item, material: ENCHANTED_GOLDEN_APPLE, amount: 2, display: "&d2x Enchanted Golden Apple"}
+      r5: {chance: 8, type: item, material: TOTEM_OF_UNDYING, amount: 1, display: "&eTotem of Undying"}
+      r6: {chance: 5, type: item, material: ELYTRA, amount: 1, display: "&dElytra"}
+      r7: {chance: 2, type: money, amount: 100000, display: "&6$100,000 JACKPOT"}
+  legendary:
+    name: "&6&lLegendary Crate"
+    icon: BEACON
+    cost: 0
+    key-required: true
+    key-price: 25000
+    rewards:
+      r1: {chance: 35, type: money, amount: 25000, display: "&6$25,000"}
+      r2: {chance: 25, type: item, material: NETHERITE_INGOT, amount: 4, display: "&54x Netherite Ingot"}
+      r3: {chance: 20, type: item, material: ENCHANTED_GOLDEN_APPLE, amount: 8, display: "&d8x Enchanted Golden Apple"}
+      r4: {chance: 12, type: item, material: ELYTRA, amount: 1, display: "&dElytra"}
+      r5: {chance: 6, type: item, material: BEACON, amount: 1, display: "&bBeacon"}
+      r6: {chance: 2, type: money, amount: 500000, display: "&6&l$500,000 MEGA JACKPOT"}
+
+  op:
+    name: "&c&lOP Crate"
+    icon: NETHERITE_BLOCK
+    cost: 0
+    key-required: true
+    key-price: 15000
+    rewards:
+      r1: {chance: 12, type: gear, item: "NETHERITE_SWORD:1:sharpness=5,looting=3,fire_aspect=2,sweeping_edge=3,knockback=2,unbreaking=3,mending=1", display: "&cOP Netherite Sword"}
+      r2: {chance: 8, type: gear, item: "NETHERITE_HELMET:1:protection=4,unbreaking=3,mending=1,respiration=3,aqua_affinity=1", display: "&cOP Helmet"}
+      r3: {chance: 8, type: gear, item: "NETHERITE_CHESTPLATE:1:protection=4,unbreaking=3,mending=1", display: "&cOP Chestplate"}
+      r4: {chance: 8, type: gear, item: "NETHERITE_LEGGINGS:1:protection=4,unbreaking=3,mending=1,swift_sneak=3", display: "&cOP Leggings"}
+      r5: {chance: 8, type: gear, item: "NETHERITE_BOOTS:1:protection=4,unbreaking=3,mending=1,feather_falling=4,depth_strider=3,soul_speed=3", display: "&cOP Boots"}
+      r6: {chance: 9, type: gear, item: "NETHERITE_PICKAXE:1:efficiency=5,fortune=3,unbreaking=3,mending=1", display: "&bOP Pickaxe"}
+      r7: {chance: 7, type: gear, item: "NETHERITE_AXE:1:efficiency=5,sharpness=5,unbreaking=3,mending=1", display: "&bOP Axe"}
+      r8: {chance: 6, type: gear, item: "BOW:1:power=5,punch=2,flame=1,infinity=1,unbreaking=3", display: "&eOP Bow"}
+      r9: {chance: 8, type: gear, item: "ELYTRA:1:unbreaking=3,mending=1", display: "&dOP Elytra"}
+      r10: {chance: 6, type: gear, item: "MACE:1:density=5,breach=4,wind_burst=3,fire_aspect=2,unbreaking=3,mending=1", display: "&6OP Mace"}
+      r11: {chance: 3, type: gear, item: "TRIDENT:1:impaling=5,loyalty=3,channeling=1,unbreaking=3,mending=1", display: "&3OP Trident"}
+      r12: {chance: 10, type: gear, item: "ENCHANTED_GOLDEN_APPLE:16", display: "&d16x Enchanted Golden Apple"}
+      r13: {chance: 7, type: gear, item: "TOTEM_OF_UNDYING:3", display: "&e3x Totem of Undying"}
+
+  god:
+    name: "&6&lGOD Crate"
+    icon: BEACON
+    cost: 0
+    key-required: true
+    key-price: 60000
+    rewards:
+      r1: {chance: 14, type: gear, item: "NETHERITE_SWORD:1:sharpness=10,looting=5,fire_aspect=3,sweeping_edge=5,knockback=3,unbreaking=10,mending=1,unbreakable", display: "&6&lGOD Sword"}
+      r2: {chance: 10, type: gear, item: "NETHERITE_HELMET:1:protection=10,unbreaking=10,mending=1,respiration=5,aqua_affinity=1,unbreakable", display: "&6&lGOD Helmet"}
+      r3: {chance: 10, type: gear, item: "NETHERITE_CHESTPLATE:1:protection=10,unbreaking=10,mending=1,thorns=5,unbreakable", display: "&6&lGOD Chestplate"}
+      r4: {chance: 10, type: gear, item: "NETHERITE_LEGGINGS:1:protection=10,unbreaking=10,mending=1,swift_sneak=5,unbreakable", display: "&6&lGOD Leggings"}
+      r5: {chance: 10, type: gear, item: "NETHERITE_BOOTS:1:protection=10,unbreaking=10,mending=1,feather_falling=10,depth_strider=5,soul_speed=5,unbreakable", display: "&6&lGOD Boots"}
+      r6: {chance: 10, type: gear, item: "NETHERITE_PICKAXE:1:efficiency=10,fortune=5,unbreaking=10,mending=1,unbreakable", display: "&6&lGOD Pickaxe"}
+      r7: {chance: 8, type: gear, item: "MACE:1:density=10,breach=7,wind_burst=5,fire_aspect=3,unbreaking=10,mending=1,unbreakable", display: "&6&lGOD Mace"}
+      r8: {chance: 10, type: gear, item: "ENCHANTED_GOLDEN_APPLE:64", display: "&d64x Enchanted Golden Apple"}
+      r9: {chance: 8, type: gear, item: "NETHERITE_BLOCK:2", display: "&52x Netherite Block"}
+      r10: {chance: 10, type: money, amount: 1000000, display: "&6$1,000,000"}

@@ -1,0 +1,39 @@
+# SKILL SMP shard shop. Edit here OR use Admin Panel -> Shards.
+# price = shards. Types:
+#   item (material, amount) | spawner (entity) | keys (crate, amount) | money (amount) | command (command, icon)
+#   command runs from the console, %player% = the buyer, example: command: "lp user %player% parent add vip"
+# name / icon are optional. A shop page shows 45 items.
+version: 1
+items:
+  key_rare:       {type: keys, crate: rare, amount: 1, price: 30, icon: TRIPWIRE_HOOK, name: "&9Rare Crate Key"}
+  key_epic:       {type: keys, crate: epic, amount: 1, price: 80, icon: TRIPWIRE_HOOK, name: "&5Epic Crate Key"}
+  key_legendary:  {type: keys, crate: legendary, amount: 1, price: 250, icon: TRIPWIRE_HOOK, name: "&6&lLegendary Crate Key"}
+  money_10k:      {type: money, amount: 10000, price: 25, icon: GOLD_INGOT, name: "&6$10,000"}
+  money_100k:     {type: money, amount: 100000, price: 200, icon: GOLD_BLOCK, name: "&6$100,000"}
+  money_1m:       {type: money, amount: 1000000, price: 1800, icon: EMERALD_BLOCK, name: "&6&l$1,000,000"}
+  diamonds:       {type: item, material: DIAMOND, amount: 32, price: 60, name: "&b32x Diamond"}
+  netherite:      {type: item, material: NETHERITE_INGOT, amount: 4, price: 150, name: "&54x Netherite Ingot"}
+  gapples:        {type: item, material: ENCHANTED_GOLDEN_APPLE, amount: 4, price: 120, name: "&d4x Enchanted Golden Apple"}
+  xp_bottles:     {type: item, material: EXPERIENCE_BOTTLE, amount: 64, price: 40, name: "&a64x XP Bottle"}
+  totem:          {type: item, material: TOTEM_OF_UNDYING, amount: 1, price: 100, name: "&eTotem of Undying"}
+  elytra:         {type: item, material: ELYTRA, amount: 1, price: 400, name: "&dElytra"}
+  beacon:         {type: item, material: BEACON, amount: 1, price: 200, name: "&bBeacon"}
+  shulker:        {type: item, material: SHULKER_BOX, amount: 1, price: 60, name: "&5Shulker Box"}
+  spawner_cow:        {type: spawner, entity: COW, price: 250}
+  spawner_zombie:     {type: spawner, entity: ZOMBIE, price: 300}
+  spawner_skeleton:   {type: spawner, entity: SKELETON, price: 300}
+  spawner_creeper:    {type: spawner, entity: CREEPER, price: 400}
+  spawner_blaze:      {type: spawner, entity: BLAZE, price: 600}
+  spawner_iron_golem: {type: spawner, entity: IRON_GOLEM, price: 900}
+  gear_sword: {type: gear, item: "NETHERITE_SWORD:1:sharpness=5,looting=3,fire_aspect=2,sweeping_edge=3,knockback=2,unbreaking=3,mending=1", price: 120, name: "&cOP Netherite Sword"}
+  gear_pick: {type: gear, item: "NETHERITE_PICKAXE:1:efficiency=5,fortune=3,unbreaking=3,mending=1", price: 100, name: "&bOP Pickaxe"}
+  gear_mace: {type: gear, item: "MACE:1:density=5,breach=4,wind_burst=3,fire_aspect=2,unbreaking=3,mending=1", price: 200, name: "&6OP Mace"}
+  gear_trident: {type: gear, item: "TRIDENT:1:impaling=5,loyalty=3,channeling=1,unbreaking=3,mending=1", price: 150, name: "&3OP Trident"}
+  gear_helmet: {type: gear, item: "NETHERITE_HELMET:1:protection=4,unbreaking=3,mending=1,respiration=3,aqua_affinity=1", price: 90, name: "&cOP Helmet"}
+  gear_chest: {type: gear, item: "NETHERITE_CHESTPLATE:1:protection=4,unbreaking=3,mending=1", price: 110, name: "&cOP Chestplate"}
+  gear_legs: {type: gear, item: "NETHERITE_LEGGINGS:1:protection=4,unbreaking=3,mending=1,swift_sneak=3", price: 100, name: "&cOP Leggings"}
+  gear_boots: {type: gear, item: "NETHERITE_BOOTS:1:protection=4,unbreaking=3,mending=1,feather_falling=4,depth_strider=3,soul_speed=3", price: 90, name: "&cOP Boots"}
+  gear_elytra: {type: gear, item: "ELYTRA:1:unbreaking=3,mending=1", price: 160, name: "&dOP Elytra"}
+  key_op:         {type: keys, crate: op, amount: 1, price: 150, icon: TRIPWIRE_HOOK, name: "&c&lOP Crate Key"}
+  key_god:        {type: keys, crate: god, amount: 1, price: 600, icon: TRIPWIRE_HOOK, name: "&6&lGOD Crate Key"}
+

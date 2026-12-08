@@ -1,0 +1,589 @@
+# =====================================================================
+#  SKILL SMP v3.0 - main configuration
+#  Colors : &9 blue, &b aqua, &a green, &c red, &e yellow, &l bold, &#1E90FF hex
+#  Placeholders: %server% %player% %money% %money_short% %shards% %kills% %deaths% %kdr% %streak% %team% %rank% %prefix% %online% %playtime% %bounty%
+#  After editing run:  /skillsmp reload   (or Admin Panel -> Reload)
+#  When the plugin gets a new layout, your old file is saved as config-old.yml.
+# =====================================================================
+config-version: 5
+
+# Your server name. Change it here, in /servername <name> or in Admin Panel -> Customize.
+server:
+  name: "SKILL SMP"
+
+# THEME: the color of the server name, menus and dashboard.
+#   color: one color code (&9 blue, &5 purple, &a green ...)   gradient: 2-6 hex colors (overrides color)
+#   filler: the glass pane used to fill menus.  Easiest: Admin Panel -> Customize -> Theme
+theme:
+  color: "&9"
+  bold: true
+  gradient: []
+  filler: BLUE_STAINED_GLASS_PANE
+
+# The menu compass (right-click / tap to open the menu). Cannot be dropped, comes back after death/loss.
+compass:
+  enabled: true
+  slot: 8
+  material: COMPASS
+  name: "%server% &fMenu"
+  lore:
+    - "&7Right-click to open the server menu"
+    - "&7RTP, TPA, Homes, Shop and more"
+
+# ---------------------------------------------------------------------
+#  LAG CLEAR - automatically removes dropped items and XP orbs
+# ---------------------------------------------------------------------
+lag:
+  enabled: true
+  interval: 300          # seconds: 300 (5 min) up to 1800 (30 min). Admin Panel -> Server -> Lag clear timer
+  warnings: [30, 10, 5]  # seconds before the clear when everybody gets a warning
+
+# ---------------------------------------------------------------------
+#  WELCOME  (fully customizable colors/text)
+#  Extra placeholders here: %number% (player #) and %away% (time since last visit)
+#  Sound = a sound key like entity.player.levelup (empty = no sound)
+# ---------------------------------------------------------------------
+welcome:
+  # Join / quit message in chat. "default" = vanilla message, empty "" = hidden
+  join-message: "&8[&a+&8] &f%player%"
+  quit-message: "&8[&c-&8] &f%player%"
+  # shown ONLY the very first time a player joins
+  first-join:
+    enabled: true
+    broadcast: "%server% &8» &fWelcome &b%player% &fto the server! &7(Player #%number%)"
+    message:
+      - "&8&m                                   "
+      - "&fWelcome to %server%&f, &b%player%&f!"
+      - "&7Tap your &fcompass &7to open the menu."
+      - "&8&m                                   "
+    title: "&9&lWELCOME"
+    subtitle: "&b%player%"
+    title-seconds: 3
+    sound: "entity.player.levelup"
+    money: 0          # bonus money for new players (on top of starting balance)
+    kit: ""           # kit id to give automatically, example: starter
+  # shown every time a RETURNING player joins
+  join:
+    enabled: true
+    broadcast: ""
+    message:
+      - "&7Welcome back, &b%player%&7! You were away for &f%away%&7."
+    title: "&9&lWELCOME BACK"
+    subtitle: "&b%player%"
+    title-seconds: 3
+    sound: "entity.experience_orb.pickup"
+
+# ---------------------------------------------------------------------
+#  AUTO ANNOUNCEMENTS
+# ---------------------------------------------------------------------
+announcer:
+  enabled: false
+  interval: 300       # seconds between messages
+  messages:           # "[style] text"  styles are defined below in announce.styles
+    - "[purple] Welcome to %server%! Open the menu with your compass."
+    - "[blue] Claim /daily every day for free money and shards."
+    - "[green] Finish missions in the menu to win rewards!"
+
+# Gradient styles for announcements, titles and boss bars (hex colors, any amount from 2 to 6).
+announce:
+  styles:
+    purple: ["#7b2ff7", "#c77dff"]
+    blue: ["#00b4ff", "#3a7bd5"]
+    green: ["#11998e", "#38ef7d"]
+    fire: ["#f12711", "#f5af19"]
+    gold: ["#f7971e", "#ffd200"]
+    ocean: ["#2193b0", "#6dd5ed"]
+    sunset: ["#ff512f", "#f09819", "#dd2476"]
+    rainbow: ["#ff0000", "#ffa500", "#ffff00", "#00ff00", "#00bfff", "#8a2be2"]
+
+teleport:
+  warmup: 3            # seconds, player must stand still. 0 = instant
+
+rtp:
+  world: world
+  center-x: 0
+  center-z: 0
+  min-radius: 500
+  max-radius: 5000
+  cooldown: 300        # seconds
+  cost: 0              # money
+
+tpa:
+  timeout: 60          # seconds before a request expires
+  auto-open-menu: false  # true = open Accept/Deny menu for the target automatically (nice for Bedrock)
+
+homes:
+  limit: 5             # every player gets this many homes
+
+economy:
+  currency-symbol: "$"
+  starting-balance: 100
+  pay-min: 1
+  kill-reward: 0
+  auction-tax: 5       # percent taken from the seller
+  auction-max-listings: 10
+  auction-max-price: 1000000000
+  max-balance: 1000000000000000   # nobody can have more than this (1 quadrillion)
+
+daily:
+  reward: 500          # /daily reward
+  streak-bonus: 100    # extra money per day in a row
+  max-streak: 7
+  shards: 5            # shards given with the daily reward
+
+bounty:
+  min: 100             # minimum bounty
+
+crates:
+  animation-steps: 24
+  animation-speed: 3   # ticks per step
+  # rarity names are picked from the chance (%) of the reward
+  legendary-below: 3
+  epic-below: 10
+  rare-below: 30
+  broadcast-below: 5   # tell everyone when a reward with this % or less is won (0 = never)
+
+# ---------------------------------------------------------------------
+#  JOBS - earn money and XP for mining, chopping, farming, hunting and fishing (see jobs.yml)
+# ---------------------------------------------------------------------
+jobs:
+  enabled: true
+  max-jobs: 2             # how many jobs a player can have at the same time
+  max-level: 100
+  bonus-per-level: 1.5    # % more money for every job level
+  multiplier: 1.0         # 2.0 = double pay event for everybody
+  level-xp-base: 100      # XP needed for level 2
+  level-xp-step: 40       # every next level needs this much more
+  pay-spawner-mobs: false
+  levelup-shards: 2       # shards for every job level up
+  actionbar: "&a+%money% &7%job% &8(&b+%xp% XP&8)"
+
+# ---------------------------------------------------------------------
+#  PLAYER SETTINGS - every player can switch these in compass -> My Settings.
+#  available: false = locked, players can't change it (default is used)
+#  default:   value at the start of the game (all ON, only FPS boost is OFF)
+# ---------------------------------------------------------------------
+player-settings:
+  tpa:     {available: true, default: true}
+  tpahere: {available: true, default: true}
+  coords:  {available: true, default: true}
+  sidebar: {available: true, default: true}
+  jobbar:  {available: true, default: true}
+  pay:     {available: true, default: true}
+  fps:     {available: true, default: false}
+
+# FPS BOOST (per player): smaller render distance + dashboard / coordinates / job bar hidden.
+# A server plugin can't change graphics settings, this lowers what the server sends.
+fps:
+  view-distance: 6
+  simulation-distance: 4
+
+# ---------------------------------------------------------------------
+#  OPTIMIZER - keeps mobs per chunk under a limit (only unnamed, untamed, unleashed animals / monsters
+#  near players). Nothing runs while the server is empty.
+# ---------------------------------------------------------------------
+optimizer:
+  mob-limit:
+    enabled: true
+    per-chunk: 40         # max mobs of the same type in one chunk
+    check-radius: 4       # chunks around every player
+    interval: 30          # seconds
+
+enderchest:
+  enabled: true           # /enderchest (or /ec) opens your ender chest anywhere
+
+# ---------------------------------------------------------------------
+#  SHARDS - second currency. Earn: AFK zone, playing, kills, arena, daily, job level ups.
+#  Spend: shard shop (shards.yml). Set the AFK zone with /setafk or Admin Panel -> Shards.
+# ---------------------------------------------------------------------
+shards:
+  enabled: true
+  name: "Shards"
+  symbol: "&b◆"
+  online-amount: 1
+  online-interval-minutes: 10
+  kill-reward: 1
+  afk:
+    amount: 2             # per minute inside the AFK zone
+    radius: 12
+
+# ---------------------------------------------------------------------
+#  TEAMS
+# ---------------------------------------------------------------------
+teams:
+  enabled: true
+  max-members: 8
+  create-cost: 500
+  friendly-fire: false    # for NEW teams, the leader can switch it
+  chat-format: "&8[&bTEAM&8] &f%player%&7: &f%message%"
+
+# ---------------------------------------------------------------------
+#  PVP
+# ---------------------------------------------------------------------
+pvp:
+  enabled: true                   # PvP outside the arena
+  combat-seconds: 15              # combat tag after hitting / being hit (0 = off)
+  combat-log-kill: true           # logging out in combat = death
+  block-teleport-in-combat: true
+  block-enderchest-in-combat: true
+  spawn-protect-radius: 30        # no PvP this close to /spawn (0 = off)
+  streak-broadcast: 5             # tell everyone every N kills in a row (0 = off)
+
+# ---------------------------------------------------------------------
+#  ARENA - free-for-all with a fixed kit. Your own items are saved and come back when you leave.
+#  Setup: Admin Panel -> PvP Arena -> add spawn points, pick the kit (from kits.yml).
+# ---------------------------------------------------------------------
+arena:
+  enabled: true
+  kit: warrior
+  kill-reward: 250
+  shard-reward: 2
+  allowed-commands: [arena]       # the only commands usable inside the arena (admins can use all)
+
+# ---------------------------------------------------------------------
+#  RANKS - shown in chat and in the tab list. The list is ordered: rich ranks are automatic
+#  (the last one whose money fits wins), "manual: true" ranks are given by admins (/rank set <player> <rank>).
+#  A player with the tag owner / admin automatically shows that rank.
+# ---------------------------------------------------------------------
+ranks:
+  tab: true
+  notify: true
+  chat:
+    enabled: true
+    format: "%prefix% &f%player%&8: &7"
+  list:
+    member:     {name: "Member",     prefix: "&7[Member]",        money: 0}
+    rich:       {name: "Rich",       prefix: "&a[Rich]",          money: 100000}
+    ultra-rich: {name: "Ultra Rich", prefix: "&6[Ultra Rich]",    money: 10000000}
+    vip:        {name: "VIP",        prefix: "&b[VIP]",           manual: true}
+    mod:        {name: "Moderator",  prefix: "&9[Mod]",           manual: true}
+    admin:      {name: "Admin",      prefix: "&c[Admin]",         manual: true}
+    owner:      {name: "Owner",      prefix: "&4&l[Owner]",       manual: true}
+
+# ---------------------------------------------------------------------
+#  MISSIONS - daily missions per player (the goals are in missions.yml).
+#  After a player claims a mission it comes back after cooldown-hours.
+# ---------------------------------------------------------------------
+missions:
+  enabled: true
+  cooldown-hours: 24
+
+# ---------------------------------------------------------------------
+#  EVENTS - a random event every N minutes (0 = off) or started by an admin.
+# ---------------------------------------------------------------------
+events:
+  enabled: true
+  interval-minutes: 60
+  duration-minutes: 10
+  style: purple
+  random: [double_jobs, double_shards, airdrop, boss]
+  messages:
+    double_jobs: "DOUBLE JOB PAY for %minutes% minutes!"
+    double_shards: "DOUBLE SHARDS for %minutes% minutes!"
+    airdrop: "AIRDROP! A loot chest landed near spawn - find it first!"
+    boss: "BOSS EVENT! A powerful Wither appeared near spawn!"
+  airdrop:
+    radius: 300
+    loot:
+      - "DIAMOND:16"
+      - "NETHERITE_INGOT:2"
+      - "GOLDEN_APPLE:8"
+      - "ENCHANTED_GOLDEN_APPLE:3"
+      - "EXPERIENCE_BOTTLE:32"
+      - "TOTEM_OF_UNDYING:1"
+      - "ELYTRA:1:unbreaking=3,mending=1"
+      - "NETHERITE_SWORD:1:sharpness=5,looting=3,fire_aspect=2,sweeping_edge=3,unbreaking=3,mending=1"
+
+# ---------------------------------------------------------------------
+#  BOSS FIGHTS - the Wither and the Ender Dragon are much stronger.
+#  health-multiplier 20 = 20 times the normal health. 4 phases: lightning, minions, healing, rage.
+# ---------------------------------------------------------------------
+boss:
+  enabled: true
+  health-multiplier: 20
+  damage-multiplier: 4
+  bolt-damage: 8
+  rewards:
+    money: 20000
+    shards: 25
+    top-key: legendary    # crate key for the player who did the most damage
+
+# ---------------------------------------------------------------------
+#  VISUAL FX - light particle "shader" (stars, aurora, End black hole) + sky mood. Opt-in per player in
+#  compass -> Profile -> Visual FX. Switches off by itself when TPS < min-tps.
+#  resourcepack: link to the SkillSMP visual pack (see README) so players can get the custom sun / moon / clouds.
+# ---------------------------------------------------------------------
+visuals:
+  enabled: true
+  default-level: 0          # 0 OFF, 1 LITE, 2 BALANCED, 3 ULTRA for new players
+  min-tps: 18
+  max-players: 30           # players that get effects in one cycle
+  aurora-colors: ["#3cff9e", "#00e5ff", "#a855f7"]
+  hole-azimuth: 40
+  hole-elevation: 30
+  hole-size: 8
+
+resourcepack:
+  auto-send: false
+  url: ""
+  sha1: ""
+  force: false
+  prompt: "&dGet the SKILL SMP visual pack for a nicer sky!"
+
+# ---------------------------------------------------------------------
+#  SIDEBAR DASHBOARD
+#  compact: true  = small version (best for phones / Bedrock)
+#  compact: false = big version (full-lines)
+#  Placeholders: %money_short% (1.2K / 3.4M / 5.6B) is best for tiny spaces
+# ---------------------------------------------------------------------
+sidebar:
+  enabled: true
+  compact: true
+  lines:
+    - "&f%player%"
+    - "&9$ &f%money_short%"
+    - "&b◆ &f%shards%"
+    - "&9K/D &f%kills%&7/&f%deaths%"
+    - "&9Time &f%playtime%"
+    - "&9Online &f%online%"
+  full-lines:
+    - "&8&m                    "
+    - "&9Name: &f%player%"
+    - "&9Money: &a%money%"
+    - "&9Kills: &c%kills%"
+    - "&9Deaths: &7%deaths%"
+    - "&9K/D: &f%kdr%"
+    - "&9Playtime: &f%playtime%"
+    - ""
+    - "&bShards: &f%shards%"
+    - "&dRank: &f%rank%"
+    - "&dTeam: &f%team%"
+    - "&6Richest: &f%top_money%"
+    - "&cTop killer: &f%top_kills%"
+    - ""
+    - "&9Online: &f%online%"
+    - "%server%"
+
+# ---------------------------------------------------------------------
+#  MENUS - main menu = a few categories, every category opens a hub with its buttons (easy on phones).
+#  Everything here can be changed in Admin Panel -> Customize -> Menu editor.
+#  Add your own button: new id under buttons + add it to a hub's list. A button with  command: "spawn"  runs that command.
+# ---------------------------------------------------------------------
+menus:
+  filler: BLUE_STAINED_GLASS_PANE   # (theme.filler is used first)
+  page-size: 45        # items per page in list menus (max 45)
+  click-delay: 700     # ms: taps right after a menu opens are ignored (fixes the mobile "tap goes through" teleport)
+  main:
+    title: "%server% &8» &7Menu"
+    rows: 3
+    stats-slot: 4
+    categories:
+      travel:  {slot: 11, material: ENDER_PEARL, name: "&b&lTRAVEL", lore: ["&7RTP, TPA, homes, warps, spawn", "", "&eClick to open"]}
+      economy: {slot: 12, material: EMERALD, name: "&a&lECONOMY", lore: ["&7Shop, sell, auction, shards, jobs", "", "&eClick to open"]}
+      rewards: {slot: 13, material: CHEST, name: "&e&lREWARDS", lore: ["&7Daily, missions, kits, crates, events", "", "&eClick to open"]}
+      fight:   {slot: 14, material: DIAMOND_SWORD, name: "&c&lFIGHT", lore: ["&7Arena, bounty, teams, top", "", "&eClick to open"]}
+      profile: {slot: 15, material: NETHER_STAR, name: "&d&lPROFILE", lore: ["&7Rank, settings, visual FX, ender chest", "", "&eClick to open"]}
+    admin: {slot: 18, material: COMMAND_BLOCK, name: "&c&lAdmin Panel", lore: ["&7Control everything.", "", "&eClick to open"]}
+    close: {slot: 22, material: BARRIER, name: "&cClose", lore: []}
+  hubs:
+    travel:  {title: "%server% &8» &bTravel", buttons: [rtp, tpa, homes, warps, spawn, afk]}
+    economy: {title: "%server% &8» &aEconomy", buttons: [shop, sell, auction, shards, jobs]}
+    rewards: {title: "%server% &8» &eRewards", buttons: [daily, missions, kits, crates, events]}
+    fight:   {title: "%server% &8» &cFight", buttons: [arena, bounty, teams, top]}
+    profile: {title: "%server% &8» &dProfile", buttons: [rank, settings, visuals, enderchest, pack]}
+  buttons:
+    stats: {material: BOOK, name: "&9&l%player%", lore: ["&7Rank: &f%rank%", "&7Money: &a%money%  &7Shards: &b%shards%", "&7Kills: &c%kills%  &7Deaths: &7%deaths%", "&7Streak: &e%streak%  &7Team: &f%team%", "&7Playtime: &f%playtime%"]}
+    rtp: {material: ENDER_PEARL, name: "&bRandom Teleport", lore: ["&7Teleport to a random place.", "", "&eClick to teleport"]}
+    tpa: {material: ENDER_EYE, name: "&bTeleport Request", lore: ["&7Send a TPA / TPAHERE request.", "", "&eClick to choose a player"]}
+    homes: {material: RED_BED, name: "&bHomes", lore: ["&7Set and teleport to your homes.", "", "&eClick to open"]}
+    warps: {material: FILLED_MAP, name: "&bWarps", lore: ["&7Teleport to server warps.", "", "&eClick to open"]}
+    spawn: {material: BEACON, name: "&aSpawn", lore: ["&7Teleport to spawn.", "", "&eClick to teleport"]}
+    afk: {material: CLOCK, name: "&aAFK Zone", lore: ["&7Earn shards while AFK.", "", "&eClick to teleport"]}
+    shop: {material: EMERALD, name: "&aShop", lore: ["&7Buy items.", "", "&eClick to open"]}
+    sell: {material: HOPPER, name: "&6Sell Items", lore: ["&7Put items in, close, get money.", "", "&eClick to open"]}
+    auction: {material: GOLD_INGOT, name: "&6Auction House", lore: ["&7Buy and sell with players.", "", "&eClick to open"]}
+    shards: {material: AMETHYST_SHARD, name: "&bShard Shop", lore: ["&7Spend your shards.", "", "&eClick to open"]}
+    jobs: {material: IRON_PICKAXE, name: "&6Jobs", lore: ["&7Work and earn money + XP.", "", "&eClick to open"]}
+    daily: {material: SUNFLOWER, name: "&eDaily Reward", lore: ["&7Claim your free reward.", "", "&eClick to claim"]}
+    missions: {material: WRITABLE_BOOK, name: "&dDaily Missions", lore: ["&7Finish goals, claim rewards.", "&7They come back after 24 hours.", "", "&eClick to open"]}
+    kits: {material: CHEST, name: "&eKits", lore: ["&7Claim your kits (OP kits too).", "", "&eClick to open"]}
+    crates: {material: SHULKER_BOX, name: "&dCrates", lore: ["&7Open crates for rewards.", "", "&eClick to open"]}
+    events: {material: FIREWORK_ROCKET, name: "&6Events", lore: ["&7See the running event.", "", "&eClick to open"]}
+    arena: {material: IRON_SWORD, name: "&6PvP Arena", lore: ["&7Fight for rewards.", "", "&eClick to open"]}
+    bounty: {material: TARGET, name: "&cBounties", lore: ["&7Place or collect bounties.", "", "&eClick to open"]}
+    teams: {material: SHIELD, name: "&bTeams", lore: ["&7Create or join a team.", "", "&eClick to open"]}
+    top: {material: NETHER_STAR, name: "&9Leaderboards", lore: ["&7Richest, kills, shards, arena...", "", "&eClick to open"]}
+    rank: {material: NAME_TAG, name: "&6Ranks", lore: ["&7See all ranks.", "", "&eClick to open"]}
+    settings: {material: REPEATER, name: "&bMy Settings", lore: ["&7TPA, coordinates, FPS boost...", "", "&eClick to open"]}
+    visuals: {material: SPYGLASS, name: "&dVisual FX", lore: ["&7Stars, aurora, golden sky, End magic.", "", "&eClick to open"]}
+    enderchest: {material: ENDER_CHEST, name: "&5Ender Chest", lore: ["&7Open it anywhere.", "", "&eClick to open"]}
+    pack: {material: PAINTING, name: "&6Texture Pack", lore: ["&7Custom sun, moon and clouds.", "", "&eClick to get it"]}
+
+# ---------------------------------------------------------------------
+#  MESSAGES
+# ---------------------------------------------------------------------
+messages:
+  prefix: "%server% &8» &7"
+  no-permission: "&cYou don't have permission."
+  owner-only: "&cOnly the owner can do that."
+  players-only: "&cOnly players can use this."
+  player-not-found: "&cPlayer not found."
+  player-offline: "&cThat player is offline."
+  invalid-number: "&cThat is not a valid number."
+  invalid-value: "&cInvalid value."
+  invalid-name: "&cInvalid name (use letters, numbers, - and _)."
+  usage: "&cUsage: &f%usage%"
+  reloaded: "&aConfig reloaded."
+  prompt-cancelled: "&cCancelled."
+  saved: "&aSaved."
+  shop-saved: "&aShop updated."
+  tpa-self: "&cYou can't teleport to yourself."
+  tpa-sent: "&aRequest sent to &f%player%&a."
+  tpa-received: "&f%player% &7wants to teleport to you. Use &a/tpaccept &7or open the menu (compass -> TPA -> requests)."
+  tpahere-received: "&f%player% &7wants you to teleport to them. Use &a/tpaccept &7or open the menu (compass -> TPA -> requests)."
+  tpa-accepted: "&f%player% &aaccepted your request."
+  tpa-accepted-self: "&aRequest accepted."
+  tpa-denied: "&f%player% &cdenied your request."
+  tpa-denied-self: "&cRequest denied."
+  tpa-cancelled: "&7Your request was cancelled."
+  no-request: "&cYou have no pending request."
+  tp-warmup: "&7Teleporting in &f%seconds%s&7... don't move!"
+  tp-cancelled: "&cTeleport cancelled, you moved."
+  tp-done: "&aTeleported."
+  back-none: "&cNothing to go back to."
+  warp-missing: "&cThat warp does not exist."
+  warp-set: "&aWarp &f%name% &aset."
+  warp-deleted: "&aWarp &f%name% &adeleted."
+  home-set: "&aHome &f%name% &aset."
+  home-limit: "&cYou reached your home limit (&f%max%&c)."
+  home-deleted: "&aHome &f%name% &adeleted."
+  home-missing: "&cHome &f%name% &cdoes not exist."
+  rtp-cooldown: "&cRTP cooldown: &f%time%"
+  rtp-searching: "&7Searching for a safe place..."
+  rtp-failed: "&cCould not find a safe place, try again."
+  balance: "&7Your balance: &a%money%"
+  balance-other: "&f%player%&7's balance: &a%money%"
+  pay-sent: "&aYou paid &f%player% &a%money%."
+  pay-received: "&f%player% &apaid you &f%money%&a."
+  pay-self: "&cYou can't pay yourself."
+  pay-min: "&cMinimum payment is &f%min%&c."
+  not-enough-money: "&cYou need &f%cost% &cfor that."
+  bought: "&aBought &f%amount%x %item% &afor &f%cost%&a."
+  sold: "&aSold &f%amount%x %item% &afor &f%money%&a."
+  sold-all: "&aSold &f%amount% &aitems for &f%money%&a."
+  nothing-to-sell: "&cNothing to sell."
+  eco-changed: "&f%player%&7's balance is now &a%money%&7."
+  hold-item: "&cHold an item in your main hand first."
+  listed: "&aListed for &f%money%&a."
+  listing-limit: "&cYou reached your listing limit."
+  listing-gone: "&cThat listing no longer exists."
+  listing-cancelled: "&aListing cancelled, item returned."
+  listing-bought: "&aYou bought the item for &f%money%&a."
+  listing-sold: "&aYour item sold to &f%player% &afor &f%money%&a."
+  price-too-high: "&cThat price is too high."
+  kit-cooldown: "&cKit cooldown: &f%time%"
+  kit-once: "&cYou already claimed this one-time kit."
+  kit-claimed: "&aClaimed kit &f%kit%&a."
+  kit-no-perm: "&cYou can't use that kit."
+  kit-missing: "&cThat kit does not exist."
+  crate-no-key: "&cYou need a key for that crate."
+  crate-empty: "&cThat crate has no rewards."
+  crate-missing: "&cThat crate does not exist."
+  crate-won: "&aYou won: &f%reward% &8(%rarity%&8)"
+  crate-won-many: "&aYou opened &f%amount% &acrates and won: %rewards%"
+  crate-broadcast: "&f%player% &7won &f%reward% &7from the &f%crate% &8(%rarity%&8)&7!"
+  key-bought: "&aBought a &f%crate% &akey for &f%cost%&a."
+  key-not-sold: "&cKeys for this crate can't be bought."
+  keys-given: "&aGave &f%amount% &akey(s) of &f%crate% &ato &f%player%&a."
+  keys-line: "&7Keys &f%crate%&7: &a%amount%"
+  kill-reward: "&aKill reward: &f%amount%"
+  daily-wait: "&cYour daily reward is ready in &f%time%&c."
+  daily-claimed: "&aDaily reward: &f%money% &7(streak: &f%streak%&7)"
+  bounty-self: "&cYou can't put a bounty on yourself."
+  bounty-min: "&cMinimum bounty is &f%min%&c."
+  bounty-placed: "&f%player% &cplaced a bounty of &6%money% &con &f%target%&c!"
+  bounty-claimed: "&f%killer% &acollected the &6%money% &abounty on &f%victim%&a!"
+  lag-warn: "&eDropped items will be cleared in &f%seconds%s&e!"
+  lag-done: "&aLag clear: removed &f%items% &aitems and &f%orbs% &aXP orbs."
+  jobs-joined: "&aYou joined the &f%job% &ajob!"
+  jobs-left: "&7You left the &f%job% &7job. Your level is saved."
+  jobs-already: "&cYou already have that job."
+  jobs-not-joined: "&cYou don't have that job."
+  jobs-max: "&cYou can only have &f%max% &cjobs at the same time. Leave one first."
+  jobs-missing: "&cThat job does not exist."
+  jobs-levelup: "&a&lLEVEL UP! &f%job% &7is now level &f%level%"
+  tpa-disabled: "&f%player% &chas turned TPA requests off."
+  pay-disabled: "&f%player% &chas turned payments off."
+  shards-not-enough: "&cYou need &f%cost% &cfor that."
+  shards-bought: "&aBought &f%item% &afor &f%cost%&a."
+  shards-balance: "&7Your shards: %shards%"
+  shards-balance-other: "&f%player% &7has %shards%"
+  shards-given: "&aGave &f%amount% &ashards to &f%player%&a."
+  afk-set: "&aAFK zone set here."
+  afk-missing: "&cThe AFK zone is not set yet."
+  pvp-tagged: "&c&lCOMBAT! &7Don't log out or teleport for &f%seconds%s&7."
+  pvp-untagged: "&aYou are no longer in combat."
+  pvp-in-combat: "&cYou can't do that while in combat."
+  pvp-protected: "&cPvP is off near spawn."
+  pvp-disabled: "&cPvP is turned off."
+  pvp-combat-log: "&f%player% &clogged out in combat and died!"
+  pvp-streak: "&f%player% &6is on a &e%streak% &6kill streak!"
+  arena-disabled: "&cThe arena is closed."
+  arena-already: "&cYou are already in the arena."
+  arena-no-spawn: "&cThe arena has no spawn points yet."
+  arena-no-kit: "&cThe arena kit is not set up."
+  arena-error: "&cCould not save your items, arena cancelled."
+  arena-joined: "&aYou joined the arena! Your items are saved. &7(/arena leave)"
+  arena-left: "&aYou left the arena. Your items are back."
+  arena-restored: "&aYour items were restored."
+  arena-not-in: "&cYou are not in the arena."
+  arena-no-tp: "&cLeave the arena first (&f/arena leave&c)."
+  arena-command-blocked: "&cYou can't use that command in the arena."
+  arena-kill: "&aYou killed &f%player% &7(+%money%)"
+  arena-spawn-added: "&aArena spawn point added (&f%count%&a total)."
+  arena-spawns-cleared: "&aAll arena spawn points deleted."
+  ec-disabled: "&cThe ender chest command is turned off."
+  team-disabled: "&cTeams are turned off."
+  team-created: "&aTeam &f%team% &acreated!"
+  team-exists: "&cThat team name is taken."
+  team-name-invalid: "&cTeam names have 3-12 letters or numbers."
+  team-in-team: "&cYou are already in a team."
+  team-not-in-team: "&cYou are not in a team."
+  team-not-leader: "&cOnly the team leader can do that."
+  team-target-in-team: "&cThat player is already in a team."
+  team-full: "&cThe team is full."
+  team-invited: "&aInvited &f%player% &ato your team."
+  team-invite-received: "&f%player% &7invited you to team &b%team%&7. Use &a/team accept &7or compass -> Teams."
+  team-no-invite: "&cYou have no team invite."
+  team-member-joined: "&f%player% &ajoined the team!"
+  team-left: "&7You left the team &f%team%&7."
+  team-member-left: "&f%player% &7left the team."
+  team-kicked: "&f%player% &7was kicked from the team."
+  team-kicked-notice: "&cYou were kicked from team &f%team%&c."
+  team-disbanded: "&cTeam &f%team% &cwas disbanded."
+  team-leader-changed: "&f%player% &7is the new team leader."
+  team-home-set: "&aTeam home set."
+  team-no-home: "&cYour team has no home yet."
+  team-ff-on: "&cFriendly fire is now ON."
+  team-ff-off: "&aFriendly fire is now OFF."
+  team-deposit: "&aDeposited &f%money% &7(bank: %bank%&7)"
+  team-withdraw: "&aWithdrew &f%money% &7(bank: %bank%&7)"
+  team-bank-low: "&cThe team bank only has &f%bank%&c."
+  team-chat-on: "&aTeam chat ON: everything you type goes to your team."
+  team-chat-off: "&7Team chat OFF."
+  team-not-member: "&cThat player is not in your team."
+  server-renamed: "&aServer name is now &f%name%&a."
+  pack-missing: "&cNo texture pack link is set yet (resourcepack.url in config.yml)."
+  mission-complete: "&a&lMISSION COMPLETE! &f%mission% &7- claim it in the menu."
+  mission-wait: "&cThat mission comes back in &f%time%&c."
+  mission-incomplete: "&cThat mission is not finished yet."
+  mission-claimed: "&aReward claimed: &f%mission% &7(back in 24 hours)"
+  rank-self: "&7Your rank: %rank%"
+  rank-list: "&7Ranks: &f%ranks%"
+  rank-missing: "&cUnknown rank. Ranks: &f%ranks%"
+  ench-cleared: "&aAll enchantments removed."
+  ench-all: "&aAdded &f%count% &aenchantments at level &f%level%&a."
+  ench-added: "&aAdded &f%enchant% &7%level%&a."
+  ench-unknown: "&cUnknown enchantment. Press TAB after /enchant to see all."
+  event-status: "&7Event: &f%event% &7(time left &f%time%&7)"
+  event-unknown: "&cUnknown event. Events: &f%events%"
